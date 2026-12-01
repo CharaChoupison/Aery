@@ -91,7 +91,7 @@ if [ "$BUILD" = 1 ]; then
     exit 1
   fi
 
-  # La version web du serveur (pronoti) suit l'appli : même commit, même dist/ (construit par Tauri).
+  # La version web du serveur (Celestia) suit l'appli : même commit, même dist/ (construit par Tauri).
   # Seulement si tout est commité, et sans jamais bloquer la mise à jour de l'appli Mac.
   if [ "$SERVER" = 1 ]; then
     echo "==> Mise à jour de la version web sur le serveur"

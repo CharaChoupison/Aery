@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Déploie la version web d'Aery sur le serveur (par défaut : pronoti, via ~/.ssh/config).
+# Déploie la version web d'Aery sur le serveur (par défaut : celestia, via ~/.ssh/config).
 #
 #   bash scripts/deploy-server.sh            → construit, envoie, redémarre
 #   bash scripts/deploy-server.sh --setup    → 1re fois : crée l'utilisateur, le service et `tailscale serve`
@@ -18,10 +18,10 @@
 #   /opt/aery/{dist,server}   code (appartient à root, lecture seule pour le service)
 #   /var/lib/aery/config.json clé freellmapi- + port (écrits depuis Paramètres › Connexion)
 #   /etc/aery/env             comptes Tailscale autorisés + compte d'admin FreeLLMAPI (root, 600)
-#                              → à remplir avec : ssh -t pronoti sudo /opt/aery/set-admin.sh
+#                              → à remplir avec : ssh -t celestia sudo /opt/aery/set-admin.sh
 set -euo pipefail
 
-HOST="${AERY_HOST:-pronoti}"
+HOST="${AERY_HOST:-celestia}"
 ALLOWED_USERS="${AERY_ALLOWED_USERS:-}"
 cd "$(dirname "$0")/.."
 
